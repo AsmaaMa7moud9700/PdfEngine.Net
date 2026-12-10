@@ -1,20 +1,11 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/AsmaaMa7moud9700/PdfEngine.Net/main/assets/icon.png" width="128" alt="PdfEngine.Net logo">
-</p>
+# PdfEngine.Net
 
-<h1 align="center">PdfEngine.Net</h1>
+![PdfEngine.Net logo](https://raw.githubusercontent.com/AsmaaMa7moud9700/PdfEngine.Net/main/assets/icon.png)
 
-<p align="center">
-  HTML &rarr; PDF / PDF/A-3B for .NET, written from scratch.<br>
-  <b>No PDF library. No browser.</b> Only the .NET base class library. English and Arabic.
-</p>
+HTML to PDF / PDF/A-3B for .NET, written from scratch. **No PDF library. No browser.** Only the .NET base class library. English and Arabic.
 
-<p align="center">
-  <a href="https://github.com/AsmaaMa7moud9700/PdfEngine.Net/actions"><img alt="CI" src="https://github.com/AsmaaMa7moud9700/PdfEngine.Net/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="https://www.nuget.org/packages/PdfEngine.Net"><img alt="NuGet" src="https://img.shields.io/nuget/v/PdfEngine.Net"></a>
-</p>
-
----
+[![CI](https://github.com/AsmaaMa7moud9700/PdfEngine.Net/actions/workflows/ci.yml/badge.svg)](https://github.com/AsmaaMa7moud9700/PdfEngine.Net/actions)
+[![NuGet](https://img.shields.io/nuget/v/PdfEngine.Net)](https://www.nuget.org/packages/PdfEngine.Net)
 
 ## Why
 
@@ -111,4 +102,4 @@ PDF/A structure is covered by tests (XMP, output intent, embedded fonts, associa
 
 ## License
 
-[MIT](LICENSE) &copy; 2026 Asmaa Mahmoud
+[MIT](LICENSE) (c) 2026 Asmaa Mahmoud
