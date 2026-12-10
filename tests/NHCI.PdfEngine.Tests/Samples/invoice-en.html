@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Sample invoice</title><style>
+{{FONT_FACE}}
+@page{size:8.5in 11in;margin:0.5in 0.5in 0.6in 0.5in;}
+*{box-sizing:border-box;}
+body{font-family:Arial,Plex,sans-serif;font-size:10pt;}
+.abs{position:absolute;}
+.tb{position:absolute;display:flex;flex-direction:column;}
+.tb p{margin:0;white-space:pre-wrap;}
+table.tx{border-collapse:collapse;table-layout:fixed;}
+.ct p{margin:0}
+</style></head><body><div class="rpt"><table class="rpt-layout">
+<thead><tr><td class="rpt-cell"><div class="rpt-header" style="height:0.9in">
+<div class="tb" style="left:0;top:0.1in;width:4in;height:0.4in;padding:2pt 2pt 2pt 2pt;"><p dir="auto" style="text-align:left;"><span style="font-size:18pt;font-weight:bold;">Tax Invoice</span></p></div>
+<div class="tb" style="left:0;top:0.5in;width:4in;height:0.3in;padding:2pt 2pt 2pt 2pt;"><p dir="auto" style="text-align:left;"><span style="font-size:10pt;">Invoice No: INV-0001234</span></p></div>
+<div class="abs" style="left:0;top:0.88in;width:7.5in;height:0;border-top:1pt solid Black;"></div>
+</div></td></tr></thead>
+<tbody><tr><td class="rpt-cell"><div class="rpt-body"><div class="band" style="min-height:0.5in">
+<table class="tx" style="width:7.5in;"><colgroup><col style="width:0.6in"><col style="width:3.9in"><col style="width:0.7in"><col style="width:1.15in"><col style="width:1.15in"></colgroup>
+<thead><tr style="height:0.3in"><td style="background-color:#EEEEEE;border:1pt solid #999999;padding:2pt 2pt 2pt 2pt;"><div class="ct"><p style="text-align:center;font-weight:bold;">No.</p></div></td><td style="background-color:#EEEEEE;border:1pt solid #999999;padding:2pt 2pt 2pt 2pt;"><div class="ct"><p style="text-align:left;font-weight:bold;">Description</p></div></td><td style="background-color:#EEEEEE;border:1pt solid #999999;padding:2pt 2pt 2pt 2pt;"><div class="ct"><p style="text-align:center;font-weight:bold;">Qty</p></div></td><td style="background-color:#EEEEEE;border:1pt solid #999999;padding:2pt 2pt 2pt 2pt;"><div class="ct"><p style="text-align:center;font-weight:bold;">Price</p></div></td><td style="background-color:#EEEEEE;border:1pt solid #999999;padding:2pt 2pt 2pt 2pt;"><div class="ct"><p style="text-align:center;font-weight:bold;">Total</p></div></td></tr></thead>
+<tbody>{{ROWS}}</tbody></table>
+</div></div></td></tr></tbody>
+<tfoot><tr><td class="rpt-cell"><div class="rpt-footer" style="height:0.4in">
+<div class="tb" style="left:0;top:0.05in;width:7.5in;height:0.3in;padding:2pt 2pt 2pt 2pt;"><p dir="auto" style="text-align:center;font-size:9pt;">Page <span class="pageNumber"></span> of <span class="totalPages"></span></p></div>
+</div></td></tr></tfoot></table></div></body></html>
