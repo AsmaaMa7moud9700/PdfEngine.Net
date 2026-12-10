@@ -484,3 +484,6 @@ $RECYCLE.BIN/
 # NuGet pack output
 artifacts/
 TestResults/
+
+# Visual Studio
+.vs/
