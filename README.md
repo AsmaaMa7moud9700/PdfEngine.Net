@@ -111,4 +111,4 @@ PDF/A structure is covered by tests (XMP, output intent, embedded fonts, associa
 
 ## License
 
-A license has not been chosen yet. Until a `LICENSE` file is added, all rights are reserved.
+[MIT](LICENSE) &copy; 2026 Asmaa Mahmoud
