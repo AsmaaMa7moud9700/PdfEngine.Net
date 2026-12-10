@@ -11,8 +11,10 @@
     <Description>HTML to PDF/A-3B engine written from scratch: own PDF writer, TrueType subsetter, Arabic shaping and UAX #9 bidi, PNG/JPEG images. No PDF library and no browser: only the .NET base class library. Built for report templates (bands, absolutely positioned boxes, fixed tables), English and Arabic.</Description>
     <PackageTags>pdf;pdfa;pdf-a-3;html-to-pdf;arabic;rtl;bidi;zatca;invoice;reporting</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
     <!-- TODO: set PackageLicenseExpression (e.g. MIT) once the license is chosen, and RepositoryUrl once the GitHub repo exists -->
-    <RepositoryUrl></RepositoryUrl>
+    <RepositoryUrl>https://github.com/AsmaaMa7moud9700/PdfEngine.Net</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/AsmaaMa7moud9700/PdfEngine.Net</PackageProjectUrl>
     <RepositoryType>git</RepositoryType>
 
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
@@ -26,6 +28,7 @@
 
   <ItemGroup>
     <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\assets\icon.png" Pack="true" PackagePath="\" />
     <InternalsVisibleTo Include="NHCI.PdfEngine.Tests" />
   </ItemGroup>
 

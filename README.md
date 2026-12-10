@@ -1,22 +1,52 @@
-# NHCI.PdfEngine
+<p align="center">
+  <img src="https://raw.githubusercontent.com/AsmaaMa7moud9700/PdfEngine.Net/main/assets/icon.png" width="128" alt="PdfEngine.Net logo">
+</p>
 
-HTML → PDF engine written from scratch for .NET. **No PDF library, no browser** – only the .NET base class library.
+<h1 align="center">NHCI.PdfEngine</h1>
 
-- Own PDF writer (objects, xref, Flate, `/ID`), TrueType parser and glyph-id-preserving subsetter (Type0 / Identity-H, ToUnicode)
-- Arabic shaping (Unicode joining + Presentation Forms-B) and UAX #9 bidi, so Arabic and English (and mixed text) render correctly
-- PNG decoder (all filters, Adam7, alpha) and JPEG pass-through
-- Optional **PDF/A-3B** output in one pass: XMP metadata, generated sRGB ICC output intent, embedded fonts and an attached file (e.g. a ZATCA invoice XML)
+<p align="center">
+  HTML &rarr; PDF / PDF/A-3B for .NET, written from scratch.<br>
+  <b>No PDF library. No browser.</b> Only the .NET base class library. English and Arabic.
+</p>
 
-## Usage
+<p align="center">
+  <a href="https://github.com/AsmaaMa7moud9700/PdfEngine.Net/actions"><img alt="CI" src="https://github.com/AsmaaMa7moud9700/PdfEngine.Net/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://www.nuget.org/packages/NHCI.PdfEngine"><img alt="NuGet" src="https://img.shields.io/nuget/v/NHCI.PdfEngine"></a>
+</p>
+
+---
+
+## Why
+
+Headless browsers and commercial PDF libraries are heavy, licence-encumbered, or struggle with Arabic. This engine does the whole job itself, so there is nothing to install on the server and nothing to licence:
+
+- **Own PDF writer** – objects, cross-reference table, Flate streams, document `/ID`
+- **TrueType parser and subsetter** – fonts are embedded as Type0 / Identity-H with a `ToUnicode` map, so text stays searchable
+- **Arabic shaping and bidi** – Unicode joining with Presentation Forms-B, UAX #9 bidirectional reordering, mixed Arabic/English/number text
+- **Images** – PNG (all filters, Adam7, transparency) and JPEG
+- **PDF/A-3B in one pass** – XMP metadata, generated sRGB output intent, embedded fonts, and an attached file (for example an e-invoice XML for ZATCA)
+
+## Install
+
+```bash
+dotnet add package NHCI.PdfEngine
+```
+
+Targets .NET 8 and .NET 10.
+
+## Quick start
 
 ```csharp
 using NHCI.PdfEngine;
 
-var renderer = new HtmlPdfRenderer();
+var renderer = new HtmlPdfRenderer();           // stateless, safe as a singleton
 
 byte[] pdf = await renderer.RenderAsync(html);
+```
 
-// PDF/A-3B with the invoice XML attached
+PDF/A-3B with an attached XML:
+
+```csharp
 byte[] pdfA = await renderer.RenderAsync(html, new PdfOutputOptions
 {
     PdfA3 = true,
@@ -27,36 +57,58 @@ byte[] pdfA = await renderer.RenderAsync(html, new PdfOutputOptions
 
 ## What HTML it understands
 
-A purpose-built renderer for report templates, **not a general browser engine**:
+This is a renderer for **report templates**, not a general browser engine. Write documents in the *band model*:
 
-- `@page` size/margins, `@font-face` with data-URI fonts, data-URI images
-- bands (`.rpt-header`, `.band`, `.rpt-footer`) made of absolutely positioned boxes (`.tb`, `.abs`)
-- fixed-layout tables (colgroup, colspan, repeating `thead`, borders, background)
-- text with font/size/weight/colour/alignment/`dir`, `pageNumber` / `totalPages` spans, `break-before:page`
-- see `tests/NHCI.PdfEngine.Tests/Samples/*.html` for the expected markup
+| Supported | Notes |
+|---|---|
+| `@page` | page size, orientation, margins |
+| Bands | `.rpt-header`, `.band`, `.rpt-footer`; footer/header repeat on every page |
+| Boxes | absolutely positioned `.tb` / `.abs` boxes with borders, background, radius, 2-colour gradient |
+| Tables | fixed layout, `colgroup`, `colspan`, repeating `thead`, border styles |
+| Text | font family/size/weight/style, colour, alignment, `dir`, `white-space:pre-wrap` |
+| Fonts | `@font-face` with a `data:` URI, then system TrueType fonts |
+| Images | `data:` URI PNG / JPEG |
+| Page numbers | `<span class="pageNumber">` and `<span class="totalPages">` |
+| Page breaks | `break-before: page` |
 
-Not supported: flex/grid/float flow layout, JavaScript, kerning/GPOS.
+A plain document without bands (headings, paragraphs, tables) is laid out as simple flowing text instead of an empty page.
 
-### Unsupported HTML is reported, not hidden
+**Not supported:** `display:flex/grid`, `float`, free-flow modern CSS, JavaScript, external images/fonts, kerning/GPOS.
+
+See [`tests/NHCI.PdfEngine.Tests/Samples`](tests/NHCI.PdfEngine.Tests/Samples) for English and Arabic examples of the expected markup.
+
+## Unsupported HTML is reported, not hidden
 
 ```csharp
 var options = new PdfOutputOptions();
 byte[] pdf = await renderer.RenderAsync(html, options);
-foreach (string problem in options.Warnings) Console.WriteLine(problem);   // e.g. "display:flex on <div> is not supported ..."
 
-// or fail instead of producing a different layout:
-await renderer.RenderAsync(html, new PdfOutputOptions { Strict = true });  // throws UnsupportedHtmlException
+foreach (string problem in options.Warnings)
+    Console.WriteLine(problem);   // e.g. "display:flex on <div> is not supported ..."
 ```
 
-Reported: `display:flex/grid`, `float`, `position:fixed/sticky`, `<script>`, external images and `@font-face` URLs, and documents without bands.
+Or fail instead of producing a different layout:
 
-A plain document without bands (headings, paragraphs, tables) is laid out as simple flowing text (default margins 0.75in unless `@page` sets them) instead of an empty page; images and rich CSS in such documents are not drawn.
+```csharp
+await renderer.RenderAsync(html, new PdfOutputOptions { Strict = true });   // throws UnsupportedHtmlException
+```
 
-Fonts: the template's own `@font-face` first, then system TrueType fonts (Arial/Tahoma/Times on Windows, Liberation/DejaVu on Linux). One Arabic-capable TrueType font must be available.
+## Fonts
+
+The package does not ship fonts. Provide them in the HTML with `@font-face` and a `data:` URI (recommended, fully portable), or make sure a TrueType font with Arabic coverage is installed (Arial/Tahoma on Windows, Liberation or DejaVu on Linux).
 
 ## Build and test
 
 ```bash
 dotnet build
 dotnet test
+dotnet pack src/NHCI.PdfEngine -c Release -o artifacts
 ```
+
+## Status
+
+PDF/A structure is covered by tests (XMP, output intent, embedded fonts, associated file). It has not been validated with veraPDF yet; validate your own documents before relying on them for compliance.
+
+## License
+
+A license has not been chosen yet. Until a `LICENSE` file is added, all rights are reserved.
