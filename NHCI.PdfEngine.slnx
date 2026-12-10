@@ -1,8 +1,0 @@
-<Solution>
-  <Folder Name="/src/">
-    <Project Path="src/NHCI.PdfEngine/NHCI.PdfEngine.csproj" />
-  </Folder>
-  <Folder Name="/tests/">
-    <Project Path="tests/NHCI.PdfEngine.Tests/NHCI.PdfEngine.Tests.csproj" />
-  </Folder>
-</Solution>

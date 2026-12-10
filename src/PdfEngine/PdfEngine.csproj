@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <RootNamespace>PdfEngine</RootNamespace>
+
+    <!-- NuGet package -->
+    <PackageId>PdfEngine.Net</PackageId>
+    <AssemblyName>PdfEngine</AssemblyName>
+    <Version>1.0.0</Version>
+    <Authors>AsmaaMa7moud9700</Authors>
+    <Description>HTML to PDF/A-3B engine written from scratch: own PDF writer, TrueType subsetter, Arabic shaping and UAX #9 bidi, PNG/JPEG images. No PDF library and no browser: only the .NET base class library. Built for report templates (bands, absolutely positioned boxes, fixed tables), English and Arabic.</Description>
+    <PackageTags>pdf;pdfa;pdf-a-3;html-to-pdf;arabic;rtl;bidi;zatca;invoice;reporting</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <!-- TODO: set PackageLicenseExpression (e.g. MIT) once the license is chosen, and RepositoryUrl once the GitHub repo exists -->
+    <RepositoryUrl>https://github.com/AsmaaMa7moud9700/PdfEngine.Net</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/AsmaaMa7moud9700/PdfEngine.Net</PackageProjectUrl>
+    <RepositoryType>git</RepositoryType>
+
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\assets\icon.png" Pack="true" PackagePath="\" />
+    <InternalsVisibleTo Include="PdfEngine.Tests" />
+  </ItemGroup>
+
+</Project>

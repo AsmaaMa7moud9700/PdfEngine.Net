@@ -2,7 +2,7 @@
   <img src="https://raw.githubusercontent.com/AsmaaMa7moud9700/PdfEngine.Net/main/assets/icon.png" width="128" alt="PdfEngine.Net logo">
 </p>
 
-<h1 align="center">NHCI.PdfEngine</h1>
+<h1 align="center">PdfEngine.Net</h1>
 
 <p align="center">
   HTML &rarr; PDF / PDF/A-3B for .NET, written from scratch.<br>
@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/AsmaaMa7moud9700/PdfEngine.Net/actions"><img alt="CI" src="https://github.com/AsmaaMa7moud9700/PdfEngine.Net/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="https://www.nuget.org/packages/NHCI.PdfEngine"><img alt="NuGet" src="https://img.shields.io/nuget/v/NHCI.PdfEngine"></a>
+  <a href="https://www.nuget.org/packages/PdfEngine.Net"><img alt="NuGet" src="https://img.shields.io/nuget/v/PdfEngine.Net"></a>
 </p>
 
 ---
@@ -29,7 +29,7 @@ Headless browsers and commercial PDF libraries are heavy, licence-encumbered, or
 ## Install
 
 ```bash
-dotnet add package NHCI.PdfEngine
+dotnet add package PdfEngine.Net
 ```
 
 Targets .NET 8 and .NET 10.
@@ -37,7 +37,7 @@ Targets .NET 8 and .NET 10.
 ## Quick start
 
 ```csharp
-using NHCI.PdfEngine;
+using PdfEngine;
 
 var renderer = new HtmlPdfRenderer();           // stateless, safe as a singleton
 
@@ -75,7 +75,7 @@ A plain document without bands (headings, paragraphs, tables) is laid out as sim
 
 **Not supported:** `display:flex/grid`, `float`, free-flow modern CSS, JavaScript, external images/fonts, kerning/GPOS.
 
-See [`tests/NHCI.PdfEngine.Tests/Samples`](tests/NHCI.PdfEngine.Tests/Samples) for English and Arabic examples of the expected markup.
+See [`tests/PdfEngine.Tests/Samples`](tests/PdfEngine.Tests/Samples) for English and Arabic examples of the expected markup.
 
 ## Unsupported HTML is reported, not hidden
 
@@ -102,7 +102,7 @@ The package does not ship fonts. Provide them in the HTML with `@font-face` and 
 ```bash
 dotnet build
 dotnet test
-dotnet pack src/NHCI.PdfEngine -c Release -o artifacts
+dotnet pack src/PdfEngine -c Release -o artifacts
 ```
 
 ## Status

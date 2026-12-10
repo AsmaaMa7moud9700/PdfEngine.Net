@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PdfEngine/PdfEngine.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PdfEngine.Tests/PdfEngine.Tests.csproj" />
+  </Folder>
+</Solution>
